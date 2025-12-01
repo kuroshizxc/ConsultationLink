@@ -1,0 +1,21 @@
+/* register.css */
+@import url('global.css');
+
+body{background:linear-gradient(180deg,#fffaf0,#fbf7ff)}
+.register-card{
+  width:420px; max-width:96%;
+  margin:28px auto;
+  background:#fff; border-radius:12px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.06)
+}
+.register-card h2{margin:0 0 12px}
+.form-row{display:flex; gap:10px}
+.form-row .col{flex:1}
+
+button.submit{
+  margin-top:8px; width:100%;
+}
+
+/* responsive */
+@media (max-width:520px){
+  .form-row{flex-direction:column}
+}

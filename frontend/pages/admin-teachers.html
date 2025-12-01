@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Manage Teachers</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="admin-navbar">
+        <h2>ConsultLink Admin</h2>
+        <ul>
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="admin-add-user.html">Add User</a></li>
+            <li><a href="admin-teachers.html" class="active">Teachers</a></li>
+            <li><a href="admin-subjects.html">Subjects</a></li>
+            <li><a href="admin-appointments.html">Pending</a></li>
+            <li><a href="admin-appointment-history.html">History</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-container">
+        <h1>Manage Teachers</h1>
+
+        <button class="btn" onclick="openAddTeacher()">+ Add Teacher</button>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>ID Number</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="teacherTable"></tbody>
+        </table>
+    </section>
+
+    <!-- ADD TEACHER MODAL -->
+    <div id="addTeacherModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Teacher</h2>
+
+            <input type="text" id="addTeacherName" placeholder="Full Name">
+            <input type="text" id="addTeacherID" placeholder="ID Number (24-xxxx-xxx)">
+            <input type="email" id="addTeacherEmail" placeholder="Email">
+            <input type="password" id="addTeacherPassword" placeholder="Password">
+
+            <button onclick="submitAddTeacher()">Add</button>
+            <button onclick="closeAddTeacher()" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <!-- EDIT TEACHER MODAL -->
+    <div id="editTeacherModal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Teacher</h2>
+
+            <input type="hidden" id="editTeacherId">
+
+            <input type="text" id="editTeacherName" placeholder="Full Name">
+            <input type="text" id="editTeacherIDInput" placeholder="ID Number">
+            <input type="email" id="editTeacherEmail" placeholder="Email">
+
+            <button onclick="submitEditTeacher()">Save</button>
+            <button onclick="closeEditTeacher()" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

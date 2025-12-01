@@ -1,0 +1,110 @@
+<!-- frontend/pages/my-appointments.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>My Appointments — ConsultLink</title>
+  <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+
+  <!-- NAVBAR (copy/paste from student-navbar.html) -->
+  <nav style="background:#4b4134;color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;gap:12px;align-items:center;">
+      <img src="../assets/logo.png" alt="logo" style="height:34px; width:auto;">
+      <strong>ConsultLink</strong>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="student-dashboard.html" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;">Dashboard</a>
+      <a href="book-appointment.html" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;">Book Appointment</a>
+      <a href="my-appointments.html" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;">My Appointments</a>
+      <button id="studentLogoutBtn" style="margin-left:8px;padding:6px 10px;border-radius:6px;border:none;background:#fff1e6;color:#4b4134;cursor:pointer;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>My Appointments</h1>
+      <table class="table" id="appointmentsTable">
+        <thead>
+          <tr><th>Subject</th><th>Teacher</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="6" class="small">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+  // Auth guard
+  const token = localStorage.getItem('token');
+  const role = localStorage.getItem('role');
+  if (!token || role !== 'student') location.href = '../login.html';
+
+  document.getElementById('studentLogoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('token'); localStorage.removeItem('role'); localStorage.removeItem('studentId'); localStorage.removeItem('studentName');
+    location.href = '../login.html';
+  });
+
+  async function loadAppointments() {
+    const tbody = document.querySelector('#appointmentsTable tbody');
+    tbody.innerHTML = '<tr><td colspan="6" class="small">Loading...</td></tr>';
+    try {
+      const studentId = localStorage.getItem('studentId');
+      const res = await fetch(`http://localhost:5000/api/consultation/student/${encodeURIComponent(studentId)}`, {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      const list = await res.json();
+      if (!Array.isArray(list) || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="small">No appointments yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      list.forEach(a => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${a.subject}</td>
+          <td>${a.teacherName || a.teacherRef || '-'}</td>
+          <td>${a.date}</td>
+          <td>${a.time}</td>
+          <td>${a.status}</td>
+          <td>
+            ${a.status === 'pending' ? `<button class="btn cancelBtn" data-id="${a._id}">Cancel</button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // cancel handlers
+      document.querySelectorAll('.cancelBtn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = btn.dataset.id;
+          if (!confirm('Cancel this appointment?')) return;
+          try {
+            const r = await fetch('http://localhost:5000/api/consultation/cancel', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+              body: JSON.stringify({ id })
+            });
+            const resJson = await r.json();
+            if (resJson.success) {
+              alert('Cancelled');
+              loadAppointments();
+            } else alert(resJson.error || 'Unable to cancel');
+          } catch (err) { console.error(err); alert('Server error'); }
+        });
+      });
+
+    } catch (err) {
+      console.error(err);
+      tbody.innerHTML = '<tr><td colspan="6" class="small">Error loading appointments</td></tr>';
+    }
+  }
+
+  loadAppointments();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+/* global.css — base styles used across pages */
+:root{
+  --brand-1: #263874;
+  --brand-2: #4b4134;
+  --muted: #6b7280;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.06);
+  --max-width: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.container{
+  width:90%;
+  max-width:var(--max-width);
+  margin:28px auto;
+}
+
+/* simple card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+
+/* basic utility classes */
+.h1{font-size:1.6rem; margin:0 0 12px}
+.h2{font-size:1.2rem; margin:0 0 8px}
+.small{font-size:0.9rem; color:var(--muted)}
+.row{display:flex; gap:12px; align-items:center}
+.col{flex:1}
+.center{text-align:center}
+
+.btn{
+  display:inline-block;
+  background:var(--brand-2);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:600;
+  transition:all .12s ease;
+}
+.btn:hover{transform:translateY(-1px); opacity:.98}
+
+.input,select,textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e8eb;
+  background:#fff;
+  font-size:15px;
+  outline:none;
+}
+.input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(70,130,180,0.06)}
+
+.table{
+  width:100%; border-collapse:collapse
+}
+.table th, .table td{
+  text-align:left; padding:10px 12px; border-bottom:1px solid #eef0f3;
+}
+
+/* NAVBAR style default — pages may override color */
+.navbar{
+  width:100%;
+  background:var(--brand-1);
+  color:#fff;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.navbar h2{margin:0; font-size:1.05rem}
+.navbar ul{list-style:none; display:flex; gap:14px; margin:0; padding:0}
+.navbar a{color:#fff; text-decoration:none; font-weight:600}
+
+/* responsive */
+@media (max-width:720px){
+  .row{flex-direction:column}
+  .navbar{flex-direction:column; align-items:flex-start; gap:10px}
+  .container{width:95%}
+}

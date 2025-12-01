@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Manage Subjects</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="admin-navbar">
+        <h2>ConsultLink Admin</h2>
+        <ul>
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="admin-add-user.html">Add User</a></li>
+            <li><a href="admin-appointments.html">Pending Appointments</a></li>
+            <li><a href="admin-appointment-history.html">History</a></li>
+            <li><a class="active" href="admin-subjects.html">Subjects</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-container">
+        <h1>Manage Subjects</h1>
+        <button class="btn" onclick="openAddSubject()">+ Add Subject</button>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Teacher</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="subjectTable"></tbody>
+        </table>
+    </section>
+
+    <!-- ADD SUBJECT MODAL -->
+    <div id="addSubjectModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Subject</h2>
+            <input type="text" id="newSubjectName" placeholder="Subject Name">
+            <select id="newSubjectTeacher"></select>
+
+            <button onclick="submitAddSubject()">Add</button>
+            <button onclick="closeAddSubject()" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <!-- EDIT SUBJECT MODAL -->
+    <div id="editSubjectModal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Subject</h2>
+
+            <input type="hidden" id="editSubjectId">
+
+            <input type="text" id="editSubjectName" placeholder="Subject Name">
+            <select id="editSubjectTeacher"></select>
+
+            <button onclick="submitEditSubject()">Save</button>
+            <button onclick="closeEditSubject()" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

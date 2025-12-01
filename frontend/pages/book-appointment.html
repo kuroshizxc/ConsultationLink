@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>ConsultLink</h2>
+        <ul>
+            <li><a href="student-dashboard.html">Dashboard</a></li>
+            <li><a href="book-appointment.html">Book Appointment</a></li>
+            <li><a href="student-appointments.html">My Appointments</a></li>
+            <li><a onclick="logout()">Logout</a></li>
+        </ul>
+    </div>
+
+    <section class="form-container">
+        <h2>Book an Appointment</h2>
+
+        <form id="bookForm">
+            <label>Subject</label>
+            <select id="subjectSelect"></select>
+
+            <label>Teacher</label>
+            <select id="teacherSelect"></select>
+
+            <label>Available Schedule</label>
+            <select id="scheduleSelect"></select>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

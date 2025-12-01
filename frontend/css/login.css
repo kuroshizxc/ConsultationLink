@@ -1,0 +1,35 @@
+/* login.css — for login.html */
+@import url('global.css');
+
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, Arial, sans-serif;
+  background: linear-gradient(135deg,#e9f0ff 0%, #f8f7fb 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+.login-card{
+  width:360px;
+  max-width:95%;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(38,56,116,0.12);
+  padding:26px;
+}
+
+.login-card h2{margin:0 0 12px; font-size:1.25rem; color:var(--brand-1)}
+.form-group{margin-bottom:12px}
+.label{display:block; margin-bottom:6px; font-weight:600; color:#333}
+.input{display:block}
+
+.alt-link{text-align:center; margin-top:12px; font-size:0.95rem}
+.alt-link a{color:var(--brand-1); text-decoration:none}
+
+/* small screens */
+@media (max-width:420px){
+  .login-card{padding:18px}
+}

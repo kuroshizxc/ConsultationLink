@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>ConsultLink - Teacher</h2>
+        <ul>
+            <li><a href="teacher-dashboard.html">Dashboard</a></li>
+            <li><a href="teacher-appointments.html">Appointment Requests</a></li>
+            <li><a onclick="logout()">Logout</a></li>
+        </ul>
+    </div>
+
+    <section class="dashboard">
+        <h1>Welcome, Teacher</h1>
+        <p>Check your pending appointment requests.</p>
+    </section>
+
+    <script src="../js/auth.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io("http://localhost:5000");
+</script>
+</body>
+</html>

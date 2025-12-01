@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsultLink | Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('bg.jpg') center/cover no-repeat fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 380px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label { font-weight: bold; }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4b4134;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #322b22; }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .link a { text-decoration: none; color: #4b4134; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Login</h2>
+
+        <label>Select User Type</label>
+        <select id="role">
+            <option value="">-- Select --</option>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select>
+
+        <div id="studentDiv" style="display:none;">
+            <label>Student ID</label>
+            <input type="text" id="studentId" placeholder="24-0329-818">
+
+            <label>Password</label>
+            <input type="password" id="studentPass" placeholder="Password">
+        </div>
+
+        <div id="teacherDiv" style="display:none;">
+            <label>Teacher Username</label>
+            <input type="text" id="teacherUser" placeholder="Teacher Name">
+
+            <label>Password</label>
+            <input type="password" id="teacherPass" placeholder="Password">
+        </div>
+
+        <button id="loginBtn">Login</button>
+
+        <div class="link">
+            <a href="register.html">Create student account →</a>
+        </div>
+    </div>
+
+<script>
+document.getElementById("role").addEventListener("change", function(){
+    let role = this.value;
+
+    document.getElementById("studentDiv").style.display = 
+        role === "student" ? "block" : "none";
+
+    document.getElementById("teacherDiv").style.display = 
+        role === "teacher" ? "block" : "none";
+});
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+    const role = document.getElementById("role").value;
+
+    if (!role) return alert("Select a role.");
+
+    let body = {};
+
+    if (role === "student") {
+        let id = document.getElementById("studentId").value.trim();
+        let pass = document.getElementById("studentPass").value.trim();
+
+        const idFormat = /^\d{2}-\d{4}-\d{3}$/;
+
+        if (!idFormat.test(id)) return alert("Invalid ID format.");
+        if (!pass) return alert("Enter password.");
+
+        body = { role, studentId: id, password: pass };
+    } 
+    else {
+        let user = document.getElementById("teacherUser").value.trim();
+        let pass = document.getElementById("teacherPass").value.trim();
+
+        if (!user || !pass) return alert("Fill in all fields.");
+
+        body = { role, username: user, password: pass };
+    }
+
+    const res = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+    });
+
+    const data = await res.json();
+
+    if (!data.success) return alert(data.message || "Login failed.");
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("role", role);
+
+    if (role === "student") window.location.href = "student-dashboard.html";
+    if (role === "teacher") window.location.href = "teacher-dashboard.html";
+});
+</script>
+
+</body>
+</html>

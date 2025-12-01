@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsultLink | Register</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('bg.jpg') center/cover no-repeat fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 380px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label { font-weight: bold; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 20px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4b4134;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #322b22; }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .link a { text-decoration: none; color: #4b4134; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Student Registration</h2>
+
+        <label>Student ID</label>
+        <input type="text" id="studentId" placeholder="24-0329-818">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Juan Dela Cruz">
+
+        <label>Password</label>
+        <input type="password" id="pass1">
+
+        <label>Confirm Password</label>
+        <input type="password" id="pass2">
+
+        <button id="registerBtn">Register</button>
+
+        <div class="link">
+            <a href="login.html">Back to login</a>
+        </div>
+    </div>
+
+<script>
+document.getElementById("registerBtn").addEventListener("click", async () => {
+    let id = document.getElementById("studentId").value.trim();
+    let name = document.getElementById("name").value.trim();
+    let p1 = document.getElementById("pass1").value.trim();
+    let p2 = document.getElementById("pass2").value.trim();
+
+    const idFormat = /^\d{2}-\d{4}-\d{3}$/;
+
+    if (!idFormat.test(id)) return alert("Invalid ID format.");
+    if (!name) return alert("Enter name.");
+    if (!p1 || !p2) return alert("Fill in passwords.");
+    if (p1 !== p2) return alert("Passwords do not match.");
+
+    const res = await fetch("http://localhost:5000/api/auth/register/student", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId: id, name, password: p1 })
+    });
+
+    const data = await res.json();
+
+    if (!data.success) return alert(data.message || "Registration failed.");
+
+    alert("Registration successful!");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

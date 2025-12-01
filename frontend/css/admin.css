@@ -1,0 +1,227 @@
+/* ================================
+   Global Layout
+================================ */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #eef1f5;
+}
+
+/* ================================
+   Admin Navbar
+================================ */
+
+.admin-navbar {
+    width: 100%;
+    background: #222;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-navbar .left {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.admin-navbar .right a,
+.admin-navbar .right button {
+    margin-left: 18px;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.admin-navbar .right a:hover,
+.admin-navbar .right button:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   Dashboard Grid
+================================ */
+
+.admin-dashboard-container {
+    width: 90%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.admin-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.admin-card h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.admin-card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* ================================
+   Management Tables
+================================ */
+
+.table-section {
+    width: 90%;
+    background: white;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.table-section h2 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table thead {
+    background: #222;
+    color: white;
+}
+
+table th,
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+    text-align: left;
+}
+
+table tr:hover {
+    background: #f4f4f4;
+}
+
+/* Status colors */
+
+.status-pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.status-approved {
+    color: #059669;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* ================================
+   Admin Buttons
+================================ */
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-approve {
+    background: #059669;
+    color: white;
+}
+
+.btn-reject {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-edit {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-delete {
+    background: #b91c1c;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+/* ================================
+   Subject & Teacher Forms
+================================ */
+
+.admin-form {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.admin-form h2 {
+    margin-top: 0;
+}
+
+.admin-form label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-form input,
+.admin-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.admin-form button {
+    padding: 10px 18px;
+    border: none;
+    background: #222;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-form button:hover {
+    opacity: 0.8;
+}
+
+/* ================================
+   Responsive Design
+================================ */
+
+@media (max-width: 768px) {
+    .admin-dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}

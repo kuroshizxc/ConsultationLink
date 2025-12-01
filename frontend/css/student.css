@@ -1,0 +1,28 @@
+/* student.css — specific student styles (used earlier) */
+@import url('global.css');
+
+.navbar{
+  background: #263874; /* student brand */
+}
+
+.dashboard{ width:85%; margin:28px auto; }
+.card.quick{ padding:14px; display:flex; gap:12px; align-items:center }
+
+.form-container{
+  max-width:900px; margin:28px auto;
+}
+.form-container h1{margin-bottom:10px; color:var(--brand-2)}
+
+/* appointment form */
+.label{font-weight:700; margin-bottom:6px; display:block}
+.input, select{ margin-bottom:10px;}
+
+/* table */
+.table{ margin-top:18px; }
+
+/* small utilities */
+.appt-card{ border-radius:10px; box-shadow:var(--shadow); padding:12px; background:#fff; margin-bottom:10px }
+
+@media (max-width:720px){
+  .dashboard, .form-container{ width:94% }
+}
