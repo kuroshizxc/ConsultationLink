@@ -7,8 +7,8 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: url('bg.jpg') center/cover no-repeat fixed;
+            font-family: Poppins, Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('bg.jpg') center/cover no-repeat fixed;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -16,53 +16,69 @@
         }
 
         .card {
-            width: 380px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 400px;
+            background: rgba(255,255,255,0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
         }
 
         h2 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #4b4134;
         }
 
-        label { font-weight: bold; }
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
 
         input {
             width: 100%;
-            padding: 10px;
-            margin: 8px 0 20px;
-            border-radius: 6px;
-            border: 1px solid #aaa;
+            padding: 12px;
+            margin: 6px 0 18px;
+            border-radius: 8px;
+            border: 1px solid #b5b5b5;
+            font-size: 15px;
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             background: #4b4134;
             border: none;
             color: white;
-            font-size: 16px;
-            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         button:hover { background: #322b22; }
 
         .link {
             text-align: center;
-            margin-top: 15px;
+            margin-top: 18px;
         }
 
-        .link a { text-decoration: none; color: #4b4134; }
+        .link a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #4b4134;
+            font-weight: bold;
+        }
+
     </style>
 </head>
 <body>
 
     <div class="card">
-        <h2>Student Registration</h2>
+        <h2>Create Student Account</h2>
 
         <label>Student ID</label>
         <input type="text" id="studentId" placeholder="24-0329-818">
@@ -71,24 +87,24 @@
         <input type="text" id="name" placeholder="Juan Dela Cruz">
 
         <label>Password</label>
-        <input type="password" id="pass1">
+        <input type="password" id="pass1" placeholder="Enter password">
 
         <label>Confirm Password</label>
-        <input type="password" id="pass2">
+        <input type="password" id="pass2" placeholder="Confirm password">
 
         <button id="registerBtn">Register</button>
 
         <div class="link">
-            <a href="login.html">Back to login</a>
+            <a href="login.html">Already have an account?</a>
         </div>
     </div>
 
 <script>
 document.getElementById("registerBtn").addEventListener("click", async () => {
-    let id = document.getElementById("studentId").value.trim();
-    let name = document.getElementById("name").value.trim();
-    let p1 = document.getElementById("pass1").value.trim();
-    let p2 = document.getElementById("pass2").value.trim();
+    let id = studentId.value.trim();
+    let name = nameField.value.trim();
+    let p1 = pass1.value.trim();
+    let p2 = pass2.value.trim();
 
     const idFormat = /^\d{2}-\d{4}-\d{3}$/;
 
@@ -110,6 +126,11 @@ document.getElementById("registerBtn").addEventListener("click", async () => {
     alert("Registration successful!");
     window.location.href = "login.html";
 });
+
+const studentId = document.getElementById("studentId");
+const nameField = document.getElementById("name");
+const pass1 = document.getElementById("pass1");
+const pass2 = document.getElementById("pass2");
 </script>
 
 </body>

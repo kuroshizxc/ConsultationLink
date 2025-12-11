@@ -16,6 +16,7 @@ connectDB();
 
 app.use(express.json());
 app.use(cors());
+app.use("/api/auth", require("./routes/auth"));
 
 // Make io available globally
 app.set("io", io);

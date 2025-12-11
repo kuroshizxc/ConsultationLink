@@ -7,8 +7,8 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: url('bg.jpg') center/cover no-repeat fixed;
+            font-family: Poppins, Arial;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('bg.jpg') center/cover no-repeat fixed;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -16,47 +16,62 @@
         }
 
         .card {
-            width: 380px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 400px;
+            background: rgba(255,255,255,0.95);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
         }
 
         h2 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #4b4134;
         }
 
-        label { font-weight: bold; }
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
 
         input, select {
             width: 100%;
-            padding: 10px;
-            margin: 8px 0 20px;
-            border-radius: 6px;
-            border: 1px solid #aaa;
+            padding: 12px;
+            margin: 6px 0 18px;
+            border-radius: 8px;
+            border: 1px solid #b5b5b5;
+            font-size: 15px;
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             background: #4b4134;
             border: none;
             color: white;
-            font-size: 16px;
-            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         button:hover { background: #322b22; }
 
         .link {
             text-align: center;
-            margin-top: 15px;
+            margin-top: 18px;
         }
 
-        .link a { text-decoration: none; color: #4b4134; }
+        .link a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #4b4134;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -64,13 +79,14 @@
     <div class="card">
         <h2>Login</h2>
 
-        <label>Select User Type</label>
+        <label>User Type</label>
         <select id="role">
             <option value="">-- Select --</option>
             <option value="student">Student</option>
             <option value="teacher">Teacher</option>
         </select>
 
+        <!-- Student Login -->
         <div id="studentDiv" style="display:none;">
             <label>Student ID</label>
             <input type="text" id="studentId" placeholder="24-0329-818">
@@ -79,6 +95,7 @@
             <input type="password" id="studentPass" placeholder="Password">
         </div>
 
+        <!-- Teacher Login -->
         <div id="teacherDiv" style="display:none;">
             <label>Teacher Username</label>
             <input type="text" id="teacherUser" placeholder="Teacher Name">
@@ -90,43 +107,34 @@
         <button id="loginBtn">Login</button>
 
         <div class="link">
-            <a href="register.html">Create student account →</a>
+            <a href="register.html">Create a student account →</a>
         </div>
     </div>
 
 <script>
-document.getElementById("role").addEventListener("change", function(){
-    let role = this.value;
-
-    document.getElementById("studentDiv").style.display = 
-        role === "student" ? "block" : "none";
-
-    document.getElementById("teacherDiv").style.display = 
-        role === "teacher" ? "block" : "none";
+document.getElementById("role").addEventListener("change", function () {
+    studentDiv.style.display = this.value === "student" ? "block" : "none";
+    teacherDiv.style.display = this.value === "teacher" ? "block" : "none";
 });
 
 document.getElementById("loginBtn").addEventListener("click", async () => {
-    const role = document.getElementById("role").value;
-
+    const role = roleSelect.value;
     if (!role) return alert("Select a role.");
 
     let body = {};
 
     if (role === "student") {
-        let id = document.getElementById("studentId").value.trim();
-        let pass = document.getElementById("studentPass").value.trim();
+        let id = studentId.value.trim();
+        let pass = studentPass.value.trim();
 
         const idFormat = /^\d{2}-\d{4}-\d{3}$/;
-
         if (!idFormat.test(id)) return alert("Invalid ID format.");
         if (!pass) return alert("Enter password.");
 
         body = { role, studentId: id, password: pass };
-    } 
-    else {
-        let user = document.getElementById("teacherUser").value.trim();
-        let pass = document.getElementById("teacherPass").value.trim();
-
+    } else {
+        let user = teacherUser.value.trim();
+        let pass = teacherPass.value.trim();
         if (!user || !pass) return alert("Fill in all fields.");
 
         body = { role, username: user, password: pass };
@@ -145,9 +153,15 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     localStorage.setItem("token", data.token);
     localStorage.setItem("role", role);
 
-    if (role === "student") window.location.href = "student-dashboard.html";
-    if (role === "teacher") window.location.href = "teacher-dashboard.html";
+    window.location.href =
+        role === "student"
+        ? "student-dashboard.html"
+        : "teacher-dashboard.html";
 });
+
+const roleSelect = document.getElementById("role");
+const studentDiv = document.getElementById("studentDiv");
+const teacherDiv = document.getElementById("teacherDiv");
 </script>
 
 </body>
